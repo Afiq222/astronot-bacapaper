@@ -1,0 +1,67 @@
+# astronot-bacapaper 🚀📖
+
+> 📦 Bagian dari kumpulan [**astronot**](https://github.com/Afiq222/astronot): kumpulan skill Claude Code buat pejuang skripsi, TA, dan tesis.
+
+Skill [Claude Code](https://docs.claude.com/en/docs/claude-code) buat **baca satu paper (PDF) dan bikin catatan baca terstruktur: masalah, metode, data, hasil, bukti dengan nomor halaman, batasan, dan kalimat yang layak dikutip.**
+
+## Buat apa?
+
+- Mau nyiapin bahan Bab 2 tanpa salah kutip.
+- Dosen nanya "itu halaman berapa?" dan kamu perlu jawaban cepat.
+- Banyak paper numpuk dan kamu butuh catatan yang seragam.
+
+## Cara kerjanya
+
+1. **Ekstrak teks per halaman**: `ekstrak_halaman.py` nulis teks dengan penanda `=== HALAMAN PDF n ===`; halaman kosong (pindaian) ditandai.
+2. **Baca berurutan**: abstrak → pendahuluan → gambar/tabel → metode → evaluasi → hasil → batasan.
+3. **Isi catatan** dari templat: tiap klaim penting punya halaman dan kutipan pendek bahasa asli.
+4. **Tandai status bacaan**: penuh / sebagian / dipindai.
+5. **Bagian "Buat TA-ku"**: menguatkan apa, dikutip di bab mana, beda dengan penelitianmu apa.
+6. **Cek status terbit**: jurnal/prosiding atau *preprint*, DOI, versi terbit.
+
+## Contoh ngobrol
+
+- "Bacain paper.pdf dan bikin catatan bacanya."
+- "Halaman berapa yang ngomongin metode evaluasinya?"
+
+## Isi repo
+
+| Berkas | Isi |
+|---|---|
+| `SKILL.md` | Alur dan aturan |
+| `references/templat_catatan.md` | Templat catatan baca satu paper |
+| `references/cara_baca_cepat.md` | Urutan baca dan tanda paper yang perlu dicurigai |
+| `scripts/ekstrak_halaman.py` | Ekstrak teks PDF per halaman |
+
+## Pasang
+
+```
+git clone https://github.com/Afiq222/astronot-bacapaper "$HOME/.claude/skills/astronot-bacapaper"
+```
+
+Butuh `pip install pymupdf`. Skrip bisa diuji dengan menjalankannya tanpa argumen (`python scripts/<nama>.py`).
+
+## 🌍 Pakai di luar Claude Code
+
+Format skill ini (`SKILL.md` + `references/` + `scripts/`) adalah format **Agent Skills**.
+
+- **claude.ai / Claude Desktop:** unduh ZIP repo ini, lalu unggah lewat Settings → Capabilities → Skills (nama menu bisa beda tiap versi). ✅ Jalan; unggah PDF di percakapan.
+- **ChatGPT / Gemini:** bikin Custom GPT atau Gem, tempel isi `SKILL.md` (tanpa bagian `---` paling atas) ke instruksi, dan unggah `references/` sebagai berkas pengetahuan. Skrip tidak jalan otomatis.
+- **Alat coding lain:** cek dokumentasinya soal dukungan format `SKILL.md`, lalu salin folder ini ke tempat yang ditentukan.
+
+## Batasan
+
+- PDF hasil pindaian nggak bisa dibaca otomatis.
+- Nomor halaman PDF bisa beda dengan halaman cetak; catatan nyebut selisihnya.
+- Ringkasan itu bahan; baca sendiri bagian yang mau kamu kutip.
+- Contoh kalimat dari Claude itu bahan; tulis ulang pakai gayamu.
+
+---
+
+## 🚀 Seri astronot
+
+Semua skill ada di satu tempat: [**github.com/Afiq222/astronot**](https://github.com/Afiq222/astronot).
+
+## Lisensi
+
+MIT. Bebas dipakai, diubah, dan dibagikan; lihat berkas `LICENSE`.
